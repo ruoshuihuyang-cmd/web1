@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 今日热榜 · 2026-02-26</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    min-height: 100vh;
+  }
+  .hero {
+    background: linear-gradient(135deg, #161b22 0%, #0d1117 50%, #161b22 100%);
+    border-bottom: 1px solid #30363d;
+    padding: 48px 24px 36px;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: #238636;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #58a6ff, #79c0ff, #a5d6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .hero .subtitle {
+    color: #8b949e;
+    font-size: 15px;
+  }
+  .hero .theme-tag {
+    display: inline-block;
+    margin-top: 16px;
+    background: rgba(88,166,255,0.1);
+    border: 1px solid rgba(88,166,255,0.3);
+    color: #58a6ff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .card:hover {
+    border-color: #58a6ff;
+    transform: translateY(-2px);
+  }
+  .rank {
+    font-size: 22px;
+    font-weight: 800;
+    min-width: 36px;
+    text-align: center;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .rank.gold { color: #f0c040; }
+  .rank.silver { color: #a0aec0; }
+  .rank.bronze { color: #cd7f32; }
+  .rank.normal { color: #484f58; }
+  .card-body { flex: 1; }
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #58a6ff;
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: #8b949e;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .tag-lang { background: rgba(88,166,255,0.1); color: #58a6ff; border: 1px solid rgba(88,166,255,0.2); }
+  .tag-stars { background: rgba(240,192,64,0.1); color: #f0c040; border: 1px solid rgba(240,192,64,0.2); }
+  .insights {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 40px;
+  }
+  .insights h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e6edf3;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .insight-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #21262d;
+  }
+  .insight-item:last-child { border-bottom: none; }
+  .insight-icon { font-size: 18px; min-width: 24px; }
+  .insight-text { font-size: 14px; color: #8b949e; line-height: 1.6; }
+  .insight-text strong { color: #e6edf3; }
+  .footer {
+    text-align: center;
+    padding: 32px;
+    color: #484f58;
+    font-size: 13px;
+    border-top: 1px solid #21262d;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="badge">DAILY REPORT</div>
+  <h1>GitHub 今日热榜</h1>
+  <div class="subtitle">2026 年 2 月 26 日</div>
+  <div class="theme-tag">🔥 Agent Skills 框架爆发，AI 工具链全面开花</div>
+</div>
+
+<div class="container">
+  <div class="section-title">今日上榜项目</div>
+
+  <a class="card" href="https://github.com/D4Vinci/Scrapling" target="_blank">
+    <div class="rank gold">1</div>
+    <div class="card-body">
+      <div class="card-title">D4Vinci / Scrapling</div>
+      <div class="card-desc">🕷️ 自适应网页爬虫框架，从单次请求到全量爬取一手包办，自动处理反爬与动态页面。</div>
+      <div class="tags"><span class="tag tag-lang">Python</span><span class="tag tag-stars">⭐ 1,656 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/huggingface/skills" target="_blank">
+    <div class="rank silver">2</div>
+    <div class="card-body">
+      <div class="card-title">huggingface / skills</div>
+      <div class="card-desc">HuggingFace 官方 Agent Skills 框架，今日突然爆发冲榜。</div>
+      <div class="tags"><span class="tag tag-lang">Python</span><span class="tag tag-stars">⭐ 1,538 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/obra/superpowers" target="_blank">
+    <div class="rank bronze">3</div>
+    <div class="card-body">
+      <div class="card-title">obra / superpowers</div>
+      <div class="card-desc">Agentic Skills 框架 + 软件开发方法论，号称"能跑的才是真的"。</div>
+      <div class="tags"><span class="tag tag-lang">Shell</span><span class="tag tag-stars">⭐ 1,250 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools" target="_blank">
+    <div class="rank normal">4</div>
+    <div class="card-body">
+      <div class="card-title">x1xhlol / system-prompts-and-models-of-ai-tools</div>
+      <div class="card-desc">Cursor、Claude Code、Kiro、Windsurf、Devin 等几乎所有主流 AI 编程工具的完整系统提示词泄露合集。</div>
+      <div class="tags"><span class="tag tag-lang">-</span><span class="tag tag-stars">⭐ 1,241 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering" target="_blank">
+    <div class="rank normal">5</div>
+    <div class="card-body">
+      <div class="card-title">muratcankoylan / Agent-Skills-for-Context-Engineering</div>
+      <div class="card-desc">面向生产环境的 Agent Skills 合集，覆盖多智能体架构与上下文管理，适合构建、优化和调试 Agent 系统。</div>
+      <div class="tags"><span class="tag tag-lang">Python</span><span class="tag tag-stars">⭐ 1,042 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/abhigyanpatwari/GitNexus" target="_blank">
+    <div class="rank normal">6</div>
+    <div class="card-body">
+      <div class="card-title">abhigyanpatwari / GitNexus</div>
+      <div class="card-desc">纯浏览器端代码知识图谱引擎，丢入 GitHub 仓库或 ZIP 文件，自动生成可交互知识图谱 + Graph RAG Agent。</div>
+      <div class="tags"><span class="tag tag-lang">TypeScript</span><span class="tag tag-stars">⭐ 894 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/ruvnet/ruvector" target="_blank">
+    <div class="rank normal">7</div>
+    <div class="card-body">
+      <div class="card-title">ruvnet / ruvector</div>
+      <div class="card-desc">Rust 实现的高性能实时自学习向量图神经网络数据库，AI 基础设施新选手。</div>
+      <div class="tags"><span class="tag tag-lang">Rust</span><span class="tag tag-stars">⭐ 437 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/VectifyAI/PageIndex" target="_blank">
+    <div class="rank normal">8</div>
+    <div class="card-body">
+      <div class="card-title">VectifyAI / PageIndex</div>
+      <div class="card-desc">📑 无向量化的推理型 RAG 文档索引方案，另辟蹊径挑战传统向量检索。</div>
+      <div class="tags"><span class="tag tag-lang">Python</span><span class="tag tag-stars">⭐ 378 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/datawhalechina/hello-agents" target="_blank">
+    <div class="rank normal">9</div>
+    <div class="card-body">
+      <div class="card-title">datawhalechina / hello-agents</div>
+      <div class="card-desc">📚《从零开始构建智能体》——中文智能体原理与实践教程，适合入门。</div>
+      <div class="tags"><span class="tag tag-lang">Python</span><span class="tag tag-stars">⭐ 222 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/katanemo/plano" target="_blank">
+    <div class="rank normal">10</div>
+    <div class="card-body">
+      <div class="card-title">katanemo / plano</div>
+      <div class="card-desc">AI 原生代理应用的交付基础设施，Rust 实现的智能代理层，让你专注 Agent 核心逻辑。</div>
+      <div class="tags"><span class="tag tag-lang">Rust</span><span class="tag tag-stars">⭐ 205 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/NevaMind-AI/memU" target="_blank">
+    <div class="rank normal">11</div>
+    <div class="card-body">
+      <div class="card-title">NevaMind-AI / memU</div>
+      <div class="card-desc">为 24/7 持续运行的 Proactive Agent 提供记忆能力，让 Agent 不再失忆。</div>
+      <div class="tags"><span class="tag tag-lang">Python</span><span class="tag tag-stars">⭐ 187 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/liyupi/ai-guide" target="_blank">
+    <div class="rank normal">12</div>
+    <div class="card-body">
+      <div class="card-title">liyupi / ai-guide</div>
+      <div class="card-desc">程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，含 Prompt 大全、AI 工具用法、AI 开发框架教程。</div>
+      <div class="tags"><span class="tag tag-lang">JavaScript</span><span class="tag tag-stars">⭐ 182 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/shareAI-lab/learn-claude-code" target="_blank">
+    <div class="rank normal">13</div>
+    <div class="card-body">
+      <div class="card-title">shareAI-lab / learn-claude-code</div>
+      <div class="card-desc">从 0 到 1 手搓迷你 Claude Code，"Bash is all you need"，极简实现 AI 编程助手。</div>
+      <div class="tags"><span class="tag tag-lang">TypeScript</span><span class="tag tag-stars">⭐ 175 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/siteboon/claudecodeui" target="_blank">
+    <div class="rank normal">14</div>
+    <div class="card-body">
+      <div class="card-title">siteboon / claudecodeui</div>
+      <div class="card-desc">Claude Code 的 Web UI，支持手机和浏览器远程管理 Claude Code 会话与项目。</div>
+      <div class="tags"><span class="tag tag-lang">TypeScript</span><span class="tag tag-stars">⭐ 73 今日</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="https://github.com/bytedance/deer-flow" target="_blank">
+    <div class="rank normal">15</div>
+    <div class="card-body">
+      <div class="card-title">bytedance / deer-flow</div>
+      <div class="card-desc">字节开源的 SuperAgent 框架，支持沙箱、记忆、工具、Skills 和子 Agent，处理分钟级到小时级复杂任务。</div>
+      <div class="tags"><span class="tag tag-lang">TypeScript</span><span class="tag tag-stars">⭐ 59 今日</span></div>
+    </div>
+  </a>
+
+  <div class="insights">
+    <h2>📊 趋势洞察</h2>
+    <div class="insight-item">
+      <div class="insight-icon">🤖</div>
+      <div class="insight-text"><strong>Agent Skills 集中爆发</strong>：huggingface/skills、obra/superpowers、muratcankoylan 三个项目同日冲榜，Agent Skills 成为今日最热关键词。</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-icon">🔓</div>
+      <div class="insight-text"><strong>AI 工具提示词泄露受关注</strong>：x1xhlol 的系统提示词合集收录了几乎所有主流 AI 编程工具，引发大量开发者围观。</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-icon">⚙️</div>
+      <div class="insight-text"><strong>Rust 渗透 AI 基础设施</strong>：ruvector（向量数据库）和 plano（代理层）均用 Rust 实现，性能优先趋势明显。</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-icon">🇨🇳</div>
+      <div class="insight-text"><strong>中文项目活跃</strong>：datawhalechina、liyupi、shareAI-lab 三个中文项目同日上榜，国内 AI 开发者社区热度持续上升。</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">数据来源：GitHub Trending · 2026-02-26</div>
+</body>
+</html>

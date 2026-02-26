@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tao 的 AI 作品集</title>
+  <style>
+    :root {
+      --neon-cyan: #00f5ff;
+      --neon-purple: #bf00ff;
+      --neon-pink: #ff0080;
+      --card-bg: rgba(10, 10, 30, 0.75);
+      --border-glow: rgba(0, 245, 255, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #050510;
+      color: #e0e0ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #vanta-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .avatar-wrap {
+      display: inline-block;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+      animation: spin 4s linear infinite;
+      z-index: -1;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid #050510;
+      display: block;
+      object-fit: cover;
+      background: linear-gradient(135deg, #1a1a3e, #0d0d2b);
+      /* 占位头像用 SVG data URI */
+    }
+
+    .avatar-placeholder {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid #050510;
+      background: linear-gradient(135deg, #1a1a3e 0%, #0d0d2b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .title {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite, glitch 6s infinite;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes glitch {
+      0%, 90%, 100% { text-shadow: none; transform: none; }
+      92% { text-shadow: 3px 0 var(--neon-pink), -3px 0 var(--neon-cyan); transform: skewX(2deg); }
+      94% { text-shadow: -3px 0 var(--neon-pink), 3px 0 var(--neon-cyan); transform: skewX(-2deg); }
+      96% { text-shadow: none; transform: none; }
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: rgba(200, 200, 255, 0.75);
+      letter-spacing: 1px;
+    }
+
+    .email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-size: 0.95rem;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    .email:hover { opacity: 1; text-shadow: 0 0 10px var(--neon-cyan); }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 12px rgba(0, 245, 255, 0.5);
+      margin-bottom: 28px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+      letter-spacing: 1px;
+    }
+
+    .sub-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: rgba(180, 180, 255, 0.8);
+      margin-bottom: 16px;
+      margin-top: 28px;
+    }
+
+    /* ── Cards ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 0 24px rgba(0, 245, 255, 0.35), 0 0 60px rgba(191, 0, 255, 0.15);
+      border-color: var(--neon-cyan);
+    }
+
+    .card-icon { font-size: 2rem; }
+
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: rgba(180, 180, 220, 0.7);
+      line-height: 1.5;
+    }
+
+    .card-link {
+      font-size: 0.78rem;
+      color: var(--neon-cyan);
+      opacity: 0.7;
+      margin-top: auto;
+      word-break: break-all;
+    }
+
+    /* ── App list ── */
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .app-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .app-item:hover {
+      transform: translateX(6px);
+      box-shadow: 0 0 20px rgba(191, 0, 255, 0.3);
+      border-color: var(--neon-purple);
+    }
+
+    .app-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+    .app-info { flex: 1; min-width: 0; }
+
+    .app-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .app-url {
+      font-size: 0.78rem;
+      color: var(--neon-purple);
+      opacity: 0.75;
+      word-break: break-all;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.8rem;
+      color: rgba(150, 150, 200, 0.4);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .container { padding: 40px 16px 60px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="vanta-bg"></div>
+
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="avatar-wrap">
+      <img class="avatar" src="avatar.png" alt="Tao" />
+    </div>
+    <h1 class="title">Tao 的 AI 作品集</h1>
+    <p class="subtitle">欢迎和我一起玩 AI ~~</p>
+    <a class="email" href="mailto:ruoshuihuyang@gmail.com">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      ruoshuihuyang@gmail.com
+    </a>
+  </section>
+
+  <!-- AI 作品 -->
+  <section class="section">
+    <h2 class="section-title">✨ AI 作品</h2>
+
+    <p class="sub-title">🎮 我的 AI 游戏</p>
+    <div class="cards">
+      <a class="card" href="https://card.tao1.tech" target="_blank" rel="noopener">
+        <span class="card-icon">🃏</span>
+        <span class="card-name">卡牌游戏</span>
+        <span class="card-desc">AI 驱动的策略卡牌对战，体验智能对手的挑战</span>
+        <span class="card-link">card.tao1.tech</span>
+      </a>
+      <a class="card" href="https://defense.tao1.tech" target="_blank" rel="noopener">
+        <span class="card-icon">🛡️</span>
+        <span class="card-name">新星防御游戏</span>
+        <span class="card-desc">塔防策略游戏，守护星球抵御外星入侵</span>
+        <span class="card-link">defense.tao1.tech</span>
+      </a>
+      <a class="card" href="https://color.tao1.tech" target="_blank" rel="noopener">
+        <span class="card-icon">🎨</span>
+        <span class="card-name">色彩敏感度游戏</span>
+        <span class="card-desc">测试你的色彩感知能力，挑战极限分辨率</span>
+        <span class="card-link">color.tao1.tech</span>
+      </a>
+    </div>
+
+    <p class="sub-title">🚀 我的 AI 应用</p>
+    <div class="app-list">
+      <a class="app-item" href="https://www.doubao.com/share/code/83d8fa832f94a391?is_code=1" target="_blank" rel="noopener">
+        <span class="app-icon">💖</span>
+        <div class="app-info">
+          <div class="app-name">方程 3D 爱心可视化</div>
+          <div class="app-url">doubao.com/share/code/83d8fa832f94a391</div>
+        </div>
+      </a>
+      <a class="app-item" href="https://color.tao1.tech" target="_blank" rel="noopener">
+        <span class="app-icon">🌈</span>
+        <div class="app-info">
+          <div class="app-name">色彩敏感度测试</div>
+          <div class="app-url">color.tao1.tech</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">Built with AI · Tao © 2026</footer>
+</div>
+
+<!-- Three.js + Vanta.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+<script>
+  VANTA.BIRDS({
+    el: '#vanta-bg',
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 200,
+    minWidth: 200,
+    scale: 1.0,
+    scaleMobile: 1.0,
+    backgroundColor: 0x050510,
+    color1: 0x00f5ff,
+    color2: 0xbf00ff,
+    colorMode: 'lerp',
+    birdSize: 1.2,
+    wingSpan: 28,
+    speedLimit: 4,
+    separation: 60,
+    alignment: 50,
+    cohesion: 50,
+    quantity: 3
+  });
+</script>
+
+</body>
+</html>
